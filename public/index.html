@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RUM Bug Playground</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="badge">MONITORING SITE</div>
+        <h1>Trigger every signal your monitor cares about.</h1>
+    </header>
+
+    <main class="grid">
+        <section class="card">
+            <h3><span>⚠️</span> JavaScript Errors</h3>
+            <div class="btn-group">
+                <button onclick="triggerError('throw')">Throw Error</button>
+                <button onclick="triggerError('reference')">Reference Error</button>
+                <button onclick="triggerError('type')">Type Error</button>
+                <button onclick="triggerError('promise')">Unhandled Rejection</button>
+                <button onclick="triggerError('async')">Async/Await Throw</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3><span>🌐</span> Network & APIs</h3>
+            <div class="btn-group">
+                <button onclick="callApi('/api/products')">Successful API</button>
+                <button onclick="callApi('/api/slow?ms=5000')">Slow API (5s)</button>
+                <button onclick="callApi('/api/slow?ms=10000')">Very Slow (10s)</button>
+                <button onclick="callApi('/api/fail?code=500')">API 500 Error</button>
+                <button onclick="callApi('/api/fail?code=404')">API 404 Error</button>
+                <button onclick="callApi('/api/flaky')">Flaky API (50%)</button>
+                <button onclick="triggerCors()">CORS Error</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3><span>🐚</span> Console Output</h3>
+            <div class="btn-group">
+                <button onclick="console.log('Log message')">console.log</button>
+                <button onclick="console.warn('Warning message')">console.warn</button>
+                <button onclick="console.error('Error message')">console.error</button>
+                <button onclick="console.info('Info message')">console.info</button>
+                <button onclick="logStorm()">Log Storm (100x)</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3><span>📈</span> Performance</h3>
+            <div class="btn-group">
+                <button onclick="longTask()">Long Task (3s block)</button>
+                <button onclick="layoutThrash()">Layout Thrash</button>
+                <button onclick="toggleLeak()">Memory Leak: <span id="leak-status">OFF</span></button>
+                <button onclick="renderLargeList()">Render 10k Items</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3><span>✅</span> Successful Flows</h3>
+            <div class="btn-group">
+                <button onclick="logFlow('Add to Cart')">Add to Cart</button>
+                <button onclick="logFlow('Checkout Started')">Checkout</button>
+                <button onclick="logFlow('User Logged In')">Login User</button>
+                <button onclick="logFlow('Route Changed')">Route Change</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3><span>🎯</span> Custom Events</h3>
+            <div class="btn-group">
+                <button onclick="logFlow('Custom: Track Click')">Track Click Event</button>
+                <button onclick="logFlow('Custom: Track Purchase')">Track Purchase</button>
+                <button onclick="logFlow('Custom: Track Feature')">Track Feature Use</button>
+                <button onclick="clearLogs()" class="clear-btn">Clear Activity</button>
+            </div>
+        </section>
+    </main>
+
+    <section class="log-area">
+        <h3>Activity Log</h3>
+        <div id="log-window"></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

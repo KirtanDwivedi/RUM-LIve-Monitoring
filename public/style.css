@@ -1,0 +1,52 @@
+:root {
+    --bg: #0a0a0a;
+    --card: #141414;
+    --border: #262626;
+    --text: #ffffff;
+    --dim: #888;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: sans-serif;
+    padding: 2rem;
+    margin: 0;
+}
+
+header { text-align: center; margin-bottom: 2rem; }
+.badge { font-size: 10px; border: 1px solid var(--border); padding: 5px 10px; border-radius: 20px; display: inline-block; color: var(--dim); }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.card h3 { font-size: 1rem; margin-top: 0; color: #ccc; }
+
+.btn-group button {
+    width: 100%;
+    text-align: left;
+    background: #1c1c1c;
+    border: 1px solid var(--border);
+    color: #999;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-group button:hover { background: #252525; color: #fff; }
+
+.log-area { max-width: 1200px; margin: 2rem auto; background: #000; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); }
+#log-window { height: 150px; overflow-y: auto; font-family: monospace; color: #4ade80; font-size: 12px; }

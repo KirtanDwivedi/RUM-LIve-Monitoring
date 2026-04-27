@@ -1,0 +1,16 @@
+{
+  "name": "js-rum-demo",
+  "version": "1.0.0",
+  "description": "Bug Playground a sample app for Real User Monitoring",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": ["rum", "monitoring", "demo", "express", "playground"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
