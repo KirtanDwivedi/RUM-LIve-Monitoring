@@ -45,7 +45,7 @@ This playground provides interactive buttons to trigger specific events:
 - **Slow APIs**: Simulated delays of 5s and 10s to test latency monitoring.
 - **Error Codes**: Simulated 404 and 500 status codes.
 - **Flaky API**: A 50/50 chance of success or failure.
-- **CORS Error**: Attempting to fetch from a domain without permissive CORS headers.
+- **CORS Error(Cross-Origin Resource Sharing)**: Attempting to fetch from a domain without permissive CORS headers.
 
 ### 📈 Performance & Memory
 - **Long Tasks**: Blocks the main thread for 3 seconds to trigger "Long Task" signals.
